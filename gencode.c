@@ -5270,15 +5270,16 @@ gen_wlanhostop(compiler_state_t *cstate, const u_char *eaddr, int dir)
 
 	case Q_ADDR4:
 		/*
-		 * Present only if the direction mask has both "From DS"
-		 * and "To DS" set.  Neither control frames nor management
-		 * frames should have both of those set, so we don't
-		 * check the frame type.
+		 * Present only in data frames with both "From DS"
+		 * and "To DS" set.
 		 */
-		b0 = gen_mcmp(cstate, OR_LINKHDR, 1, BPF_B,
+		b0 = gen_mcmp(cstate, OR_LINKHDR, 0, BPF_B,
+			IEEE80211_FC0_TYPE_DATA, IEEE80211_FC0_TYPE_MASK);
+		b1 = gen_mcmp(cstate, OR_LINKHDR, 1, BPF_B,
 			IEEE80211_FC1_DIR_DSTODS, IEEE80211_FC1_DIR_MASK);
-		b1 = gen_bcmp(cstate, OR_LINKHDR, 24, 6, eaddr);
-		return gen_and(b0, b1);
+		b1 = gen_and(b0, b1);
+		b2 = gen_bcmp(cstate, OR_LINKHDR, 24, 6, eaddr);
+		return gen_and(b1, b2);
 
 	case Q_RA:
 		/*

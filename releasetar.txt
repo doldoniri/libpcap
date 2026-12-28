@@ -313,6 +313,7 @@ tests/filter/slip-compressed_sl_print-oobr.pcap
 tests/filter/slip-sliplink_print-oobr.pcap
 tests/filter/vrrp.pcap
 tests/filter/vxlan.pcap
+tests/filter/wlan-addr4.pcap
 tests/filter/wpa-Induction.pcap
 tests/filter/wpa2linkuppassphraseiswireshark.pcap
 tests/read

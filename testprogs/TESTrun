@@ -13379,15 +13379,18 @@ my @filter_accept_blocks = (
 			'wlan address4 12:34:56:78:9a:bc',
 		],
 		optunopt => '
-			(000) ldb      [1]
-			(001) and      #0x3
-			(002) jeq      #0x3             jt 3	jf 8
-			(003) ld       [26]
-			(004) jeq      #0x56789abc      jt 5	jf 8
-			(005) ldh      [24]
-			(006) jeq      #0x1234          jt 7	jf 8
-			(007) ret      #262144
-			(008) ret      #0
+			(000) ldb      [0]
+			(001) and      #0xc
+			(002) jeq      #0x8             jt 3	jf 11
+			(003) ldb      [1]
+			(004) and      #0x3
+			(005) jeq      #0x3             jt 6	jf 11
+			(006) ld       [26]
+			(007) jeq      #0x56789abc      jt 8	jf 11
+			(008) ldh      [24]
+			(009) jeq      #0x1234          jt 10	jf 11
+			(010) ret      #262144
+			(011) ret      #0
 			',
 	}, # wlan_addr4
 	{
@@ -30313,6 +30316,16 @@ my @filter_apply_blocks = (
 		savefile => 'slip-sliplink_print-oobr.pcap',
 		expr => 'outbound',
 		results => [46],
+	},
+	{
+		# Synthetic WDS data and QoS data, then the other three
+		# frame types and the other three DS bit combinations with
+		# the same bytes at offset 24, a different address and a
+		# capture truncated in the last byte of Address 4.
+		name => 'wlan_addr4',
+		savefile => 'wlan-addr4.pcap',
+		expr => 'wlan addr4 12:34:56:78:9a:bc',
+		results => [65535, 65535, 0, 0, 0, 0, 0, 0, 0, 0],
 	},
 	{
 		name => 'wlan_type_mgt',
